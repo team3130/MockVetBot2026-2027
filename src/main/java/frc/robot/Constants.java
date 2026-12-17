@@ -21,6 +21,8 @@ public final class Constants {
   public static final InvertedValue intakeLeft = InvertedValue.Clockwise_Positive;
   public static final InvertedValue intakeRight = InvertedValue.CounterClockwise_Positive;
 
+  public static final boolean TUNING_MODE = true;
+
   public static enum Mode {
     /** Running on a real robot. */
     REAL,
