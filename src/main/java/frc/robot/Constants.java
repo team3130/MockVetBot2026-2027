@@ -7,6 +7,7 @@
 
 package frc.robot;
 
+import com.ctre.phoenix6.signals.InvertedValue;
 import edu.wpi.first.wpilibj.RobotBase;
 
 /**
@@ -17,6 +18,8 @@ import edu.wpi.first.wpilibj.RobotBase;
 public final class Constants {
   public static final Mode simMode = Mode.SIM;
   public static final Mode currentMode = RobotBase.isReal() ? Mode.REAL : simMode;
+  public static final InvertedValue intakeLeft = InvertedValue.Clockwise_Positive;
+  public static final InvertedValue intakeRight = InvertedValue.CounterClockwise_Positive;
 
   public static final boolean TUNING_MODE = true;
 

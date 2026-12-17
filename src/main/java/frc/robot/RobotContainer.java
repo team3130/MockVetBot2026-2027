@@ -16,7 +16,9 @@ import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.Commands;
 import edu.wpi.first.wpilibj2.command.button.CommandXboxController;
 import edu.wpi.first.wpilibj2.command.sysid.SysIdRoutine;
+import frc.robot.commands.Blow;
 import frc.robot.commands.DriveCommands;
+import frc.robot.commands.Suck;
 import frc.robot.generated.TunerConstants;
 import frc.robot.subsystems.drive.Drive;
 import frc.robot.subsystems.drive.GyroIO;
@@ -26,6 +28,9 @@ import frc.robot.subsystems.drive.ModuleIOSim;
 import frc.robot.subsystems.drive.ModuleIOTalonFX;
 import frc.robot.subsystems.elevator.Elevator;
 import frc.robot.subsystems.elevator.ElevatorIOTalonFX;
+import frc.robot.subsystems.intake.Intake;
+import frc.robot.subsystems.intake.IntakeIO;
+import frc.robot.subsystems.intake.IntakeIOTalonFX;
 import org.littletonrobotics.junction.networktables.LoggedDashboardChooser;
 
 /**
@@ -37,6 +42,8 @@ import org.littletonrobotics.junction.networktables.LoggedDashboardChooser;
 public class RobotContainer {
   // Subsystems
   private final Drive drive;
+  private final Intake intakeLeft;
+  private final Intake intakeRight;
   private final Elevator elevator;
 
   // Controller
@@ -52,6 +59,10 @@ public class RobotContainer {
         // Real robot, instantiate hardware IO implementations
         // ModuleIOTalonFX is intended for modules with TalonFX drive, TalonFX turn, and
         // a CANcoder
+
+        intakeLeft = new Intake(new IntakeIOTalonFX(1, Constants.intakeLeft) {});
+        intakeRight = new Intake(new IntakeIOTalonFX(2, Constants.intakeRight) {});
+
         drive =
             new Drive(
                 new GyroIOPigeon2(),
@@ -64,6 +75,8 @@ public class RobotContainer {
         break;
 
       case SIM:
+        intakeLeft = new Intake(new IntakeIO() {});
+        intakeRight = new Intake(new IntakeIO() {});
         // Sim robot, instantiate physics sim IO implementations
         drive =
             new Drive(
@@ -78,6 +91,10 @@ public class RobotContainer {
 
       default:
         // Replayed robot, disable IO implementations
+
+        intakeLeft = new Intake(new IntakeIO() {});
+        intakeRight = new Intake(new IntakeIO() {});
+
         drive =
             new Drive(
                 new GyroIO() {},
@@ -152,6 +169,9 @@ public class RobotContainer {
                             new Pose2d(drive.getPose().getTranslation(), Rotation2d.kZero)),
                     drive)
                 .ignoringDisable(true));
+
+    controller.leftBumper().whileTrue(new Suck(intakeLeft, intakeRight));
+    controller.leftTrigger().whileTrue(new Blow(intakeLeft, intakeRight));
 
     // Set Voltage
     controller.a().whileTrue(elevator.setVoltage(1));
