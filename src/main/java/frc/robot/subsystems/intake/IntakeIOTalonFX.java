@@ -25,6 +25,7 @@ public class IntakeIOTalonFX implements IntakeIO {
     var config = new TalonFXConfiguration();
     config.Slot0.kV = 0.12;
     config.MotorOutput.Inverted = inverted;
+    motor.getConfigurator().apply(config);
   }
 
   @Override
