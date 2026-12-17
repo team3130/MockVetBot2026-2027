@@ -8,27 +8,27 @@ import com.ctre.phoenix6.signals.InvertedValue;
 
 /** Add your docs here. */
 public class ElevatorConstants {
-  public static final int elevatorMotorLeftID = 10;
-  public static final InvertedValue leftMotorDirection = InvertedValue.CounterClockwise_Positive;
+  public static final int elevatorMotorLeftID = 18;
+  public static final InvertedValue leftMotorDirection = InvertedValue.Clockwise_Positive;
 
-  public static final int elevatorMotorRightID = 11;
+  public static final int elevatorMotorRightID = 19;
 
-  public static final double maxHeight = 1;
+  public static final double maxHeight = 0.6223;
   public static final double minHeight = 0;
 
-  public static final double currentLimit = 50;
+  public static final double currentLimit = 30;
 
   public static final double maxRPStoStop = 0.1;
 
   // Rots/M
-  public static final double RotsToM = 1;
+  public static final double RotsToM = 7.843;
 
   public static final double kV = 0.8;
   public static final double kA = 1;
   public static final double kG = 1;
   public static final double kP = 1;
-  public static final double kI = 1;
-  public static final double kD = 1;
+  public static final double kI = 0;
+  public static final double kD = 0.0001;
 
   public static final double CRUISE_VELOCITY_R = 0.5;
   public static final double ACCELERATION_R = 1.5;

@@ -45,6 +45,11 @@ public class Elevator implements Subsystem {
     if (RobotState.isDisabled()) {
       goalPos = inputs.positionM;
     }
+
+    if (inputs.currentAmps >= ElevatorConstants.currentLimit
+        && inputs.positionM < ElevatorConstants.minHeight + 0.05) {
+      inputs.positionM = ElevatorConstants.minHeight;
+    }
   }
 
   public Command goTo(double positionM) {
