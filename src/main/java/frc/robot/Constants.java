@@ -7,7 +7,6 @@
 
 package frc.robot;
 
-import com.ctre.phoenix6.signals.InvertedValue;
 import edu.wpi.first.wpilibj.RobotBase;
 
 /**
@@ -16,10 +15,7 @@ import edu.wpi.first.wpilibj.RobotBase;
  * (log replay from a file).
  */
 public final class Constants {
-  public static final Mode simMode = Mode.SIM;
-  public static final Mode currentMode = RobotBase.isReal() ? Mode.REAL : simMode;
-  public static final InvertedValue intakeLeft = InvertedValue.Clockwise_Positive;
-  public static final InvertedValue intakeRight = InvertedValue.CounterClockwise_Positive;
+  public static final Mode currentMode = RobotBase.isReal() ? Mode.REAL : Mode.SIM;
 
   public static final boolean TUNING_MODE = true;
 
@@ -32,5 +28,10 @@ public final class Constants {
 
     /** Replaying from a log file. */
     REPLAY
+  }
+
+  public final class CANRIO {
+    public static final int leftIntake = 1;
+    public static final int rightIntake = 2;
   }
 }
