@@ -4,19 +4,16 @@ import edu.wpi.first.wpilibj2.command.Command;
 import frc.robot.subsystems.intake.Intake;
 
 public class Blow extends Command {
-  private final Intake intakeLeft;
-  private final Intake intakeRight;
+  private final Intake intake;
 
-  public Blow(Intake intakeLeft, Intake intakeRight) {
-    this.intakeLeft = intakeLeft;
-    this.intakeRight = intakeRight;
-    addRequirements(intakeLeft, intakeRight);
+  public Blow(Intake intake) {
+    this.intake = intake;
+    addRequirements(intake);
   }
 
   @Override
   public void initialize() {
-    intakeLeft.blow();
-    intakeRight.blow();
+    intake.blow();
   }
 
   @Override
@@ -27,8 +24,7 @@ public class Blow extends Command {
   @Override
   public void end(boolean interrupted) {
     // Stop the intake when the command ends
-    intakeLeft.stop();
-    intakeRight.stop();
+    intake.stop();
   }
 
   @Override
