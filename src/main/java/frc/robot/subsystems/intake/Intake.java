@@ -1,10 +1,9 @@
 package frc.robot.subsystems.intake;
 
 import com.ctre.phoenix6.signals.InvertedValue;
-
 import edu.wpi.first.wpilibj2.command.Subsystem;
-import frc.robot.Constants.Mode;
 import frc.robot.Constants;
+import frc.robot.Constants.Mode;
 
 public class Intake implements Subsystem {
   private final IntakeIO leftIntake;
